@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<main>
+  <h2>Entre em Contato</h2>
+  <form
+    action="#"
+    method="GET"
+    style="display: flex; flex-direction: column; max-width: 300px; gap: 10px"
+  >
+    <label>Nome:</label>
+    <input type="text" name="nome" placeholder="Seu nome" />
+
+    <label>E-mail:</label>
+    <input type="email" name="email" placeholder="seu@email.com" />
+
+    <label>Mensagem:</label>
+    <textarea name="mensagem" rows="4"></textarea>
+
+    <button type="button" onclick="alert('Mensagem enviada! (Simulação)')">
+      Enviar
+    </button>
+  </form>
+</main>
+
+<%- include('partials/footer') %>

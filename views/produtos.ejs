@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<main>
+    <h2>Gerenciamento de Produtos</h2>
+
+    <form action="/produtos/novo" method="POST">
+        <input type="text" name="nome" placeholder="Nome do Produto" required>
+        <input type="number" name="preco" placeholder="Preço" step="0.01" required>
+        <button type="submit">Cadastrar Produto</button>
+    </form>
+
+    <section>
+        <h3>Lista de Produtos</h3>
+        <ul>
+            <% lista.forEach(p => { %>
+                <li>
+                    <div>
+                        <strong><%= p.nome %></strong> - 
+                        <span>R$ <%= p.preco.toFixed(2) %></span>
+                    </div>
+                    <a href="/produtos/deletar/<%= p.id %>" class="btn-excluir">Excluir</a>
+                </li>
+            <% }) %>
+        </ul>
+    </section>
+</main>
+
+<%- include('partials/footer') %>
